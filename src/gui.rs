@@ -122,9 +122,9 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
     // Forward tray menu events into the event loop so they're handled on the
     // main thread alongside everything else.
     let menu_proxy = event_loop.create_proxy();
-    tray_icon::menu::MenuEvent::set_event_handler(Some(move |event| {
+    tray_icon::menu::MenuEvent::set_event_handler(Some(std::sync::Arc::new(move |event| {
         let _ = menu_proxy.send_event(UserEvent::MenuEvent(event));
-    }));
+    })));
 
     let mut app = App {
         tray: None,
